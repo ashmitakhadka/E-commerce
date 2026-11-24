@@ -18,7 +18,7 @@ export const Navbar = () => {
             Home
           </a>
           <a
-            href="#shop"
+            href="/shop"
             className="text-sm font-medium text-gray-500 hover:text-gray-900 transition-colors text-[20px]"
           >
             Shop

@@ -2,19 +2,19 @@ import React from "react";
 
 export const Footer = () => {
   return (
-    <footer className="bg-white border-t border-gray-100 pt-16 pb-8">
+    <footer className="bg-gray-900 border-t border-gray-800 pt-16 pb-8">
       <div className="max-w-7xl mx-auto px-6">
         {/* Top Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 pb-12 border-b border-gray-100">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 pb-12 border-b border-gray-800">
           {/* Brand Column */}
           <div className="col-span-2 md:col-span-1">
             <a
               href="/"
-              className="text-xl font-bold text-gray-900 tracking-tight block mb-4"
+              className="text-xl font-bold text-white tracking-tight block mb-4"
             >
               TechMart
             </a>
-            <p className="text-sm text-gray-500 leading-relaxed max-w-xs">
+            <p className="text-sm text-gray-400 leading-relaxed max-w-xs">
               Premium electronics and accessories designed for simplicity and
               everyday use.
             </p>
@@ -22,12 +22,12 @@ export const Footer = () => {
 
           {/* Shop Links */}
           <div>
-            <h4 className="text-sm font-semibold text-gray-900 mb-4">Shop</h4>
+            <h4 className="text-sm font-semibold text-white mb-4">Shop</h4>
             <ul className="space-y-3">
               <li>
                 <a
                   href="#"
-                  className="text-sm text-gray-500 hover:text-gray-900 transition-colors"
+                  className="text-sm text-gray-400 hover:text-white transition-colors"
                 >
                   All Products
                 </a>
@@ -35,7 +35,7 @@ export const Footer = () => {
               <li>
                 <a
                   href="#"
-                  className="text-sm text-gray-500 hover:text-gray-900 transition-colors"
+                  className="text-sm text-gray-400 hover:text-white transition-colors"
                 >
                   Audio
                 </a>
@@ -43,7 +43,7 @@ export const Footer = () => {
               <li>
                 <a
                   href="#"
-                  className="text-sm text-gray-500 hover:text-gray-900 transition-colors"
+                  className="text-sm text-gray-400 hover:text-white transition-colors"
                 >
                   Wearables
                 </a>
@@ -51,7 +51,7 @@ export const Footer = () => {
               <li>
                 <a
                   href="#"
-                  className="text-sm text-gray-500 hover:text-gray-900 transition-colors"
+                  className="text-sm text-gray-400 hover:text-white transition-colors"
                 >
                   Accessories
                 </a>
@@ -61,14 +61,12 @@ export const Footer = () => {
 
           {/* Company Links */}
           <div>
-            <h4 className="text-sm font-semibold text-gray-900 mb-4">
-              Company
-            </h4>
+            <h4 className="text-sm font-semibold text-white mb-4">Company</h4>
             <ul className="space-y-3">
               <li>
                 <a
                   href="#"
-                  className="text-sm text-gray-500 hover:text-gray-900 transition-colors"
+                  className="text-sm text-gray-400 hover:text-white transition-colors"
                 >
                   About Us
                 </a>
@@ -76,7 +74,7 @@ export const Footer = () => {
               <li>
                 <a
                   href="#"
-                  className="text-sm text-gray-500 hover:text-gray-900 transition-colors"
+                  className="text-sm text-gray-400 hover:text-white transition-colors"
                 >
                   Careers
                 </a>
@@ -84,7 +82,7 @@ export const Footer = () => {
               <li>
                 <a
                   href="#"
-                  className="text-sm text-gray-500 hover:text-gray-900 transition-colors"
+                  className="text-sm text-gray-400 hover:text-white transition-colors"
                 >
                   Contact
                 </a>
@@ -92,7 +90,7 @@ export const Footer = () => {
               <li>
                 <a
                   href="#"
-                  className="text-sm text-gray-500 hover:text-gray-900 transition-colors"
+                  className="text-sm text-gray-400 hover:text-white transition-colors"
                 >
                   Press
                 </a>
@@ -102,19 +100,19 @@ export const Footer = () => {
 
           {/* Newsletter */}
           <div>
-            <h4 className="text-sm font-semibold text-gray-900 mb-4">
+            <h4 className="text-sm font-semibold text-white mb-4">
               Stay Updated
             </h4>
-            <p className="text-sm text-gray-500 mb-4">
+            <p className="text-sm text-gray-400 mb-4">
               Get notified about new drops and exclusive offers.
             </p>
             <div className="flex gap-2">
               <input
                 type="email"
                 placeholder="Your email"
-                className="flex-1 bg-gray-50 border border-gray-200 text-sm px-3 py-2 rounded-lg text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-900/10 focus:border-gray-300 transition"
+                className="flex-1 bg-gray-800 border border-gray-700 text-sm px-3 py-2 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-white/10 focus:border-gray-500 transition"
               />
-              <button className="bg-gray-900 text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-gray-800 transition-colors">
+              <button className="bg-white text-gray-900 text-sm font-medium px-4 py-2 rounded-lg hover:bg-gray-200 transition-colors">
                 Join
               </button>
             </div>
@@ -129,19 +127,19 @@ export const Footer = () => {
           <div className="flex items-center gap-6">
             <a
               href="#"
-              className="text-sm text-gray-400 hover:text-gray-900 transition-colors"
+              className="text-sm text-gray-400 hover:text-white transition-colors"
             >
               Privacy
             </a>
             <a
               href="#"
-              className="text-sm text-gray-400 hover:text-gray-900 transition-colors"
+              className="text-sm text-gray-400 hover:text-white transition-colors"
             >
               Terms
             </a>
             <a
               href="#"
-              className="text-sm text-gray-400 hover:text-gray-900 transition-colors"
+              className="text-sm text-gray-400 hover:text-white transition-colors"
             >
               Cookies
             </a>
@@ -151,3 +149,5 @@ export const Footer = () => {
     </footer>
   );
 };
+
+export default Footer;

@@ -9,7 +9,7 @@ export const Hero = () => {
           <div>
             {/* Badge */}
             <span className="inline-block px-3 py-1 text-xs font-medium text-cyan-600 bg-cyan-50 rounded-full mb-6">
-              ✨ New Arrivals
+              New Arrivals
             </span>
 
             {/* Heading */}
@@ -31,7 +31,7 @@ export const Hero = () => {
                 href="#shop"
                 className="bg-gray-900 text-white px-8 py-3.5 rounded-lg text-sm font-medium hover:bg-gray-800 transition-colors shadow-sm text-center"
               >
-                Shop Collection
+                Shop our Collection
               </a>
 
               <a

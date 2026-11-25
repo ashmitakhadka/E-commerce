@@ -13,6 +13,10 @@ function App() {
       path: "/shop",
       element: <Shop />,
     },
+    {
+      path: "/cart",
+      element: <Cart />,
+    },
   ]);
   return <RouterProvider router={router} />;
 }

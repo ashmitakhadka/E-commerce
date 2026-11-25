@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import api from "../services/api";
 import { Footer } from "../components/footer";
+import { useCart } from "../context/CartContext";
 
 export const Shop = () => {
   const [product, setProduct] = useState([]);
@@ -9,7 +10,7 @@ export const Shop = () => {
   const [priceSort, setPriceSort] = useState("all");
   const [currentPage, setCurrentPage] = useState(1);
   const productsPerPage = 8;
-
+  const { addToCart } = useCart();
   // Get unique categories from products
   const categories = [
     ...new Set(product.map((item) => item.category?.name).filter(Boolean)),
@@ -146,6 +147,7 @@ export const Shop = () => {
 
                 <button
                   type="button"
+                  onClick={() => addToCart(item)}
                   className="mt-5 w-full rounded-xl border border-cyan-500 px-4 py-3 font-semibold text-cyan-500 transition-all duration-200 hover:bg-cyan-500 hover:text-white active:scale-[0.98]"
                 >
                   Add to Cart

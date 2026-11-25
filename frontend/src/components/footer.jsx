@@ -129,13 +129,13 @@ export const Footer = () => {
               href="#"
               className="text-sm text-gray-400 hover:text-white transition-colors"
             >
-              Privacy
+              Privacy 
             </a>
             <a
               href="#"
               className="text-sm text-gray-400 hover:text-white transition-colors"
             >
-              Terms
+              Terms and Conditions
             </a>
             <a
               href="#"

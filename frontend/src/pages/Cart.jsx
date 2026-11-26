@@ -97,7 +97,7 @@ export const Cart = () => {
               </div>
 
               <button className="mt-6 w-full rounded-xl bg-cyan-500 py-3 font-semibold text-white hover:bg-cyan-600">
-                Proceed to Checkout
+                Please proceed to checkout
               </button>
             </div>
           </div>

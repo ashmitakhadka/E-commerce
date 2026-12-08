@@ -1,4 +1,4 @@
-import { AuthProvider } from "../../../login_system/frontend/src/context/AuthContext";
+import { AuthProvider } from "./context/AuthContext";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 
 import { HomePage } from "./pages/Home";

@@ -1,4 +1,6 @@
+import { Link } from "react-router-dom";
 import { useCart } from "../context/CartContext";
+import { Navbar } from "../components/navbar";
 import { Footer } from "../components/footer";
 
 export const Cart = () => {
@@ -12,6 +14,7 @@ export const Cart = () => {
 
   return (
     <>
+      <Navbar />
       <section className="bg-gray-50 py-10">
         <h1 className="text-center text-3xl font-bold text-gray-900">
           Shopping Cart
@@ -21,9 +24,17 @@ export const Cart = () => {
         </p>
       </section>
 
-      <div className="mx-auto max-w-6xl px-6 py-10">
+      <div className="mx-auto min-h-[60vh] max-w-6xl px-6 py-10">
         {cart.length === 0 ? (
-          <p className="py-16 text-center text-gray-500">Your cart is empty.</p>
+          <div className="py-16 text-center">
+            <p className="text-gray-500">Your cart is empty.</p>
+            <Link
+              to="/shop"
+              className="mt-4 inline-block rounded-xl bg-cyan-500 px-6 py-3 text-sm font-semibold text-white transition hover:bg-cyan-600"
+            >
+              Browse Shop
+            </Link>
+          </div>
         ) : (
           <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
             {/* Cart Products */}
@@ -48,6 +59,7 @@ export const Cart = () => {
 
                     <div className="mt-3 flex items-center gap-3">
                       <button
+                        type="button"
                         onClick={() => decreaseQuantity(item.id)}
                         className="rounded border px-3 py-1 hover:bg-gray-100"
                       >
@@ -57,8 +69,13 @@ export const Cart = () => {
                       <span>{item.quantity}</span>
 
                       <button
+                        type="button"
                         onClick={() => increaseQuantity(item.id)}
-                        className="rounded border px-3 py-1 hover:bg-gray-100"
+                        disabled={
+                          item.stock !== undefined &&
+                          item.quantity >= item.stock
+                        }
+                        className="rounded border px-3 py-1 hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-40"
                       >
                         +
                       </button>
@@ -72,6 +89,7 @@ export const Cart = () => {
                     </p>
 
                     <button
+                      type="button"
                       onClick={() => removeFromCart(item.id)}
                       className="text-sm font-medium text-red-500 hover:text-red-700"
                     >
@@ -96,9 +114,12 @@ export const Cart = () => {
                 <span>Rs. {totalPrice.toLocaleString()}</span>
               </div>
 
-              <button className="mt-6 w-full rounded-xl bg-cyan-500 py-3 font-semibold text-white hover:bg-cyan-600">
-                Please proceed to checkout
-              </button>
+              <Link
+                to="/checkout"
+                className="mt-6 block w-full rounded-xl bg-cyan-500 py-3 text-center font-semibold text-white transition hover:bg-cyan-600"
+              >
+                Proceed to Checkout
+              </Link>
             </div>
           </div>
         )}

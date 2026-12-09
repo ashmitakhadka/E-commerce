@@ -1,8 +1,9 @@
-import { Link, Navigate } from "react-router-dom";
+import { Link, Navigate, useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { toast } from "react-toastify";
+import api from "../services/api";
 import { useAuth } from "../context/AuthContext";
 import { useCart } from "../context/CartContext";
 import { Navbar } from "../components/navbar";
@@ -18,12 +19,13 @@ const checkoutSchema = z.object({
 
 export const Checkout = () => {
   const { user, loading, isAuthenticated } = useAuth();
-  const { cart, totalPrice } = useCart();
+  const { cart, totalPrice, clearCart } = useCart();
+  const navigate = useNavigate();
 
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = useForm({
     resolver: zodResolver(checkoutSchema),
     values: {
@@ -39,10 +41,34 @@ export const Checkout = () => {
     return <Navigate to="/login" state={{ from: "/checkout" }} replace />;
   }
 
-  const onSubmit = () => {
-    toast.info(
-      "Order placement endpoint is not implemented yet. Complete the Orders backend next to place orders.",
-    );
+  const onSubmit = async (values) => {
+    try {
+      await api.post("/orders", {
+        full_name: values.fullName,
+        phone: values.phone,
+        address: values.address,
+        city: values.city,
+        notes: values.notes || null,
+        items: cart.map((item) => ({
+          product_id: item.id,
+          quantity: item.quantity,
+        })),
+      });
+
+      clearCart();
+      toast.success("Order placed successfully!");
+      navigate("/my-orders", { replace: true });
+    } catch (error) {
+      const validationErrors = error.response?.data?.errors;
+      const firstError = validationErrors
+        ? Object.values(validationErrors).flat()[0]
+        : null;
+      toast.error(
+        firstError ||
+          error.response?.data?.message ||
+          "Failed to place order. Please try again.",
+      );
+    }
   };
 
   return (
@@ -53,7 +79,7 @@ export const Checkout = () => {
           Checkout
         </h1>
         <p className="mt-2 text-center text-gray-500">
-          Enter your shipping details to review your order
+          Enter your shipping details to place your order
         </p>
       </section>
 
@@ -161,9 +187,10 @@ export const Checkout = () => {
 
               <button
                 type="submit"
-                className="w-full rounded-xl bg-cyan-500 py-3.5 text-sm font-semibold text-white transition hover:bg-cyan-600"
+                disabled={isSubmitting}
+                className="w-full rounded-xl bg-cyan-500 py-3.5 text-sm font-semibold text-white transition hover:bg-cyan-600 disabled:opacity-60"
               >
-                Place Order
+                {isSubmitting ? "Placing Order..." : "Place Order"}
               </button>
             </form>
 

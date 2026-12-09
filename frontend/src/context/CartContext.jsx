@@ -15,10 +15,22 @@ export const CartProvider = ({ children }) => {
 
   // Add product to cart
   const addToCart = (product) => {
+    if (product.stock !== undefined && product.stock <= 0) {
+      return false;
+    }
+
+    let added = true;
     setCart((prevCart) => {
       const existingProduct = prevCart.find((item) => item.id === product.id);
 
       if (existingProduct) {
+        if (
+          product.stock !== undefined &&
+          existingProduct.quantity >= product.stock
+        ) {
+          added = false;
+          return prevCart;
+        }
         return prevCart.map((item) =>
           item.id === product.id
             ? { ...item, quantity: item.quantity + 1 }
@@ -28,14 +40,20 @@ export const CartProvider = ({ children }) => {
 
       return [...prevCart, { ...product, quantity: 1 }];
     });
+
+    return added;
   };
 
   // Increase quantity
   const increaseQuantity = (id) => {
     setCart((prevCart) =>
-      prevCart.map((item) =>
-        item.id === id ? { ...item, quantity: item.quantity + 1 } : item,
-      ),
+      prevCart.map((item) => {
+        if (item.id !== id) return item;
+        if (item.stock !== undefined && item.quantity >= item.stock) {
+          return item;
+        }
+        return { ...item, quantity: item.quantity + 1 };
+      }),
     );
   };
 
@@ -55,6 +73,11 @@ export const CartProvider = ({ children }) => {
     setCart((prevCart) => prevCart.filter((item) => item.id !== id));
   };
 
+  // Clear entire cart
+  const clearCart = () => {
+    setCart([]);
+  };
+
   // Calculate total items
   const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
 
@@ -72,6 +95,7 @@ export const CartProvider = ({ children }) => {
         increaseQuantity,
         decreaseQuantity,
         removeFromCart,
+        clearCart,
         totalItems,
         totalPrice,
       }}
@@ -81,6 +105,7 @@ export const CartProvider = ({ children }) => {
   );
 };
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const useCart = () => {
   return useContext(CartContext);
 };

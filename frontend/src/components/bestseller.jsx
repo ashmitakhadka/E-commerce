@@ -1,8 +1,11 @@
 import { useEffect, useState } from "react";
+import { toast } from "react-toastify";
 import api from "../services/api";
+import { useCart } from "../context/CartContext";
 
 export const BestSeller = () => {
   const [product, setProduct] = useState([]);
+  const { addToCart } = useCart();
 
   useEffect(() => {
     const getProducts = async () => {
@@ -16,6 +19,15 @@ export const BestSeller = () => {
 
     getProducts();
   }, []);
+
+  const handleAddToCart = (item) => {
+    const added = addToCart(item);
+    if (added) {
+      toast.success(`${item.name} added to cart`);
+    } else {
+      toast.warning(`Maximum available stock reached for ${item.name}`);
+    }
+  };
 
   return (
     <section className="bg-white py-12">
@@ -68,9 +80,13 @@ export const BestSeller = () => {
                 {/* Add to Cart */}
                 <button
                   type="button"
-                  className="mt-5 w-full rounded-xl border border-cyan-500 px-4 py-3 font-semibold text-cyan-500 transition-all duration-200 hover:bg-cyan-500 hover:text-white active:scale-[0.98]"
+                  disabled={item.stock !== undefined && item.stock <= 0}
+                  onClick={() => handleAddToCart(item)}
+                  className="mt-5 w-full rounded-xl border border-cyan-500 px-4 py-3 font-semibold text-cyan-500 transition-all duration-200 hover:bg-cyan-500 hover:text-white active:scale-[0.98] disabled:cursor-not-allowed disabled:border-gray-300 disabled:text-gray-400 disabled:hover:bg-transparent"
                 >
-                  Add to Cart
+                  {item.stock !== undefined && item.stock <= 0
+                    ? "Out of Stock"
+                    : "Add to Cart"}
                 </button>
               </div>
             </div>

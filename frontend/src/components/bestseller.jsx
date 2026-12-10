@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { toast } from "react-toastify";
 import api from "../services/api";
 import { useCart } from "../context/CartContext";
@@ -51,20 +52,25 @@ export const BestSeller = () => {
               className="group overflow-hidden rounded-2xl border border-gray-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
             >
               {/* Product Image */}
-              <div className="relative flex h-60 items-center justify-center bg-gray-50 p-5">
+              <Link
+                to={`/products/${item.id}`}
+                className="relative flex h-60 items-center justify-center bg-gray-50 p-5"
+              >
                 <img
                   src={item.image}
                   alt={item.name}
                   loading="lazy"
                   className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
                 />
-              </div>
+              </Link>
 
               {/* Product Details */}
               <div className="p-5">
-                <h3 className="truncate text-base font-semibold text-gray-900">
-                  {item.name}
-                </h3>
+                <Link to={`/products/${item.id}`}>
+                  <h3 className="truncate text-base font-semibold text-gray-900 hover:text-cyan-600">
+                    {item.name}
+                  </h3>
+                </Link>
 
                 <p className="mt-2 line-clamp-2 min-h-10 text-sm text-gray-500">
                   {item.description || "Explore this product for more details."}

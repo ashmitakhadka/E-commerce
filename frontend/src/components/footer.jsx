@@ -1,20 +1,39 @@
-import React from "react";
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { toast } from "react-toastify";
 
 export const Footer = () => {
+  const [email, setEmail] = useState("");
+
+  const handleSubscribe = (e) => {
+    e.preventDefault();
+    const trimmed = email.trim();
+    if (!trimmed || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
+      toast.error("Please enter a valid email address.");
+      return;
+    }
+
+    toast.success("Thanks for subscribing to TechMart updates!");
+    setEmail("");
+  };
+
   return (
-    <footer className="bg-gray-900 border-t border-gray-800 pt-16 pb-8">
-      <div className="max-w-7xl mx-auto px-6">
+    <footer
+      id="contact"
+      className="border-t border-gray-800 bg-gray-900 pb-8 pt-16"
+    >
+      <div className="mx-auto max-w-7xl px-6">
         {/* Top Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 pb-12 border-b border-gray-800">
+        <div className="grid grid-cols-2 gap-8 border-b border-gray-800 pb-12 md:grid-cols-4">
           {/* Brand Column */}
           <div className="col-span-2 md:col-span-1">
-            <a
-              href="/"
-              className="text-xl font-bold text-white tracking-tight block mb-4"
+            <Link
+              to="/"
+              className="mb-4 block text-xl font-bold tracking-tight text-white"
             >
               TechMart
-            </a>
-            <p className="text-sm text-gray-400 leading-relaxed max-w-xs">
+            </Link>
+            <p className="max-w-xs text-sm leading-relaxed text-gray-400">
               Premium electronics and accessories designed for simplicity and
               everyday use.
             </p>
@@ -22,127 +41,141 @@ export const Footer = () => {
 
           {/* Shop Links */}
           <div>
-            <h4 className="text-sm font-semibold text-white mb-4">Shop</h4>
+            <h4 className="mb-4 text-sm font-semibold text-white">Shop</h4>
             <ul className="space-y-3">
               <li>
-                <a
-                  href="#"
-                  className="text-sm text-gray-400 hover:text-white transition-colors"
+                <Link
+                  to="/shop"
+                  className="text-sm text-gray-400 transition-colors hover:text-white"
                 >
                   All Products
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="#"
-                  className="text-sm text-gray-400 hover:text-white transition-colors"
+                <Link
+                  to="/shop?category=Laptops"
+                  className="text-sm text-gray-400 transition-colors hover:text-white"
+                >
+                  Laptops
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/shop?category=Smartphones"
+                  className="text-sm text-gray-400 transition-colors hover:text-white"
+                >
+                  Smartphones
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/shop?category=Audio"
+                  className="text-sm text-gray-400 transition-colors hover:text-white"
                 >
                   Audio
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="#"
-                  className="text-sm text-gray-400 hover:text-white transition-colors"
+                <Link
+                  to="/shop?category=Gaming"
+                  className="text-sm text-gray-400 transition-colors hover:text-white"
                 >
-                  Wearables
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#"
-                  className="text-sm text-gray-400 hover:text-white transition-colors"
-                >
-                  Accessories
-                </a>
+                  Gaming
+                </Link>
               </li>
             </ul>
           </div>
 
-          {/* Company Links */}
+          {/* Account & Info Links */}
           <div>
-            <h4 className="text-sm font-semibold text-white mb-4">Company</h4>
+            <h4 className="mb-4 text-sm font-semibold text-white">Explore</h4>
             <ul className="space-y-3">
               <li>
-                <a
-                  href="#"
-                  className="text-sm text-gray-400 hover:text-white transition-colors"
+                <Link
+                  to="/#about"
+                  className="text-sm text-gray-400 transition-colors hover:text-white"
                 >
                   About Us
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="#"
-                  className="text-sm text-gray-400 hover:text-white transition-colors"
+                <Link
+                  to="/cart"
+                  className="text-sm text-gray-400 transition-colors hover:text-white"
                 >
-                  Careers
-                </a>
+                  Shopping Cart
+                </Link>
               </li>
               <li>
-                <a
-                  href="#"
-                  className="text-sm text-gray-400 hover:text-white transition-colors"
+                <Link
+                  to="/my-orders"
+                  className="text-sm text-gray-400 transition-colors hover:text-white"
                 >
-                  Contact
-                </a>
+                  My Orders
+                </Link>
               </li>
               <li>
-                <a
-                  href="#"
-                  className="text-sm text-gray-400 hover:text-white transition-colors"
+                <Link
+                  to="/profile"
+                  className="text-sm text-gray-400 transition-colors hover:text-white"
                 >
-                  Press
-                </a>
+                  Profile
+                </Link>
               </li>
             </ul>
           </div>
 
           {/* Newsletter */}
           <div>
-            <h4 className="text-sm font-semibold text-white mb-4">
+            <h4 className="mb-4 text-sm font-semibold text-white">
               Stay Updated
             </h4>
-            <p className="text-sm text-gray-400 mb-4">
+            <p className="mb-4 text-sm text-gray-400">
               Get notified about new drops and exclusive offers.
             </p>
-            <div className="flex gap-2">
+            <form onSubmit={handleSubscribe} className="flex gap-2">
               <input
                 type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
                 placeholder="Your email"
-                className="flex-1 bg-gray-800 border border-gray-700 text-sm px-3 py-2 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-white/10 focus:border-gray-500 transition"
+                aria-label="Newsletter email"
+                className="flex-1 rounded-lg border border-gray-700 bg-gray-800 px-3 py-2 text-sm text-white placeholder-gray-500 transition focus:border-gray-500 focus:outline-none focus:ring-2 focus:ring-white/10"
               />
-              <button className="bg-white text-gray-900 text-sm font-medium px-4 py-2 rounded-lg hover:bg-gray-200 transition-colors">
+              <button
+                type="submit"
+                className="rounded-lg bg-white px-4 py-2 text-sm font-medium text-gray-900 transition-colors hover:bg-gray-200"
+              >
                 Join
               </button>
-            </div>
+            </form>
           </div>
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div className="flex flex-col items-center justify-between gap-4 pt-8 md:flex-row">
           <p className="text-sm text-gray-400">
             &copy; {new Date().getFullYear()} TechMart. All rights reserved.
           </p>
           <div className="flex items-center gap-6">
-            <a
-              href="#"
-              className="text-sm text-gray-400 hover:text-white transition-colors"
+            <Link
+              to="/#about"
+              className="text-sm text-gray-400 transition-colors hover:text-white"
             >
-              Privacy 
-            </a>
-            <a
-              href="#"
-              className="text-sm text-gray-400 hover:text-white transition-colors"
+              About
+            </Link>
+            <Link
+              to="/shop"
+              className="text-sm text-gray-400 transition-colors hover:text-white"
             >
-              Terms and Conditions
-            </a>
-            <a
-              href="#"
-              className="text-sm text-gray-400 hover:text-white transition-colors"
+              Shop
+            </Link>
+            <Link
+              to="/#contact"
+              className="text-sm text-gray-400 transition-colors hover:text-white"
             >
-              Cookies
-            </a>
+              Contact
+            </Link>
           </div>
         </div>
       </div>

@@ -1,5 +1,6 @@
-import api from "../services/api";
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import api from "../services/api";
 
 export const Category = () => {
   const [category, setCategory] = useState([]);
@@ -8,7 +9,6 @@ export const Category = () => {
     const getCategory = async () => {
       try {
         const response = await api.get("/categories");
-        console.log(response.data);
         setCategory(response.data);
       } catch (error) {
         console.error(error);
@@ -19,44 +19,51 @@ export const Category = () => {
 
   return (
     <section className="bg-white py-12">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="text-center mb-10">
-          <h2 className="text-3xl font-serif text-gray-900 tracking-wide">
+        <div className="mb-10 text-center">
+          <h2 className="font-serif text-3xl tracking-wide text-gray-900">
             Shop by Category
           </h2>
-          <div className="w-12 h-[2px] bg-pink-300 mx-auto mt-3"></div>
+          <div className="mx-auto mt-3 h-[2px] w-12 bg-pink-300"></div>
         </div>
 
-        {/* Categories Grid (5 columns) */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-10">
+        {/* Categories Grid */}
+        <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 md:grid-cols-4">
           {category.map((item) => (
-            <div
+            <Link
               key={item.id}
-              className="group flex flex-col items-center text-center cursor-pointer"
+              to={`/shop?category=${encodeURIComponent(item.name)}`}
+              className="group flex cursor-pointer flex-col items-center text-center"
             >
               {/* Image Container with Rounded Corners */}
-              <div className="w-full aspect-square rounded-2xl overflow-hidden bg-pink-50 mb-4 transition-transform duration-300 group-hover:scale-[1.02]">
-                <img
-                  src={item.image}
-                  alt={item.name}
-                  className="w-full h-full object-cover"
-                />
+              <div className="mb-4 flex aspect-square w-full items-center justify-center overflow-hidden rounded-2xl bg-pink-50 transition-transform duration-300 group-hover:scale-[1.02]">
+                {item.image ? (
+                  <img
+                    src={item.image}
+                    alt={item.name}
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  <span className="text-2xl font-bold uppercase tracking-widest text-pink-400">
+                    {item.name?.slice(0, 2)}
+                  </span>
+                )}
               </div>
 
               {/* Category Title */}
-              <h3 className="text-sm font-semibold tracking-wider text-gray-800 uppercase mb-1">
+              <h3 className="mb-1 text-sm font-semibold uppercase tracking-wider text-gray-800">
                 {item.name}
               </h3>
 
               {/* Shop Now CTA */}
-              <div className="flex items-center gap-1 text-xs font-medium text-gray-600 group-hover:text-pink-600 transition-colors">
+              <div className="flex items-center gap-1 text-xs font-medium text-gray-600 transition-colors group-hover:text-pink-600">
                 <span>SHOP NOW</span>
                 <span className="transition-transform duration-200 group-hover:translate-x-1">
                   &rarr;
                 </span>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
       </div>

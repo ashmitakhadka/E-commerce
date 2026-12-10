@@ -38,19 +38,19 @@ export const Navbar = () => {
             Shop
           </Link>
 
-          <a
-            href="#about"
+          <Link
+            to="/#about"
             className="text-sm font-medium text-gray-500 hover:text-gray-900"
           >
             About
-          </a>
+          </Link>
 
-          <a
-            href="#contact"
+          <Link
+            to="/#contact"
             className="text-sm font-medium text-gray-500 hover:text-gray-900"
           >
             Contact
-          </a>
+          </Link>
         </div>
 
         {/* Action Buttons */}

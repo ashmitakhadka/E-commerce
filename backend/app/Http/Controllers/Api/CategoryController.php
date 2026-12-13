@@ -3,56 +3,65 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
 use App\Models\Category;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 
 class CategoryController extends Controller
 {
-   public function index()
-{
-    return Category::all();
-}
+    public function index(): JsonResponse
+    {
+        return response()->json(Category::all());
+    }
 
-  public function store(Request $request){
+    public function store(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'description' => ['nullable', 'string'],
+            'image' => ['nullable', 'string', 'max:2048'],
+        ]);
 
-  $request->validate([
-    'name'=> "required",
-    'description' => 'nullable',
-  ]);
-    $category= Category::create([
-        'name'=> $request->name,
-        'description'=> $request->description,
-    ]);
+        $category = Category::create($validated);
 
-    return response()->json($category);
-  }
+        return response()->json($category, 201);
+    }
 
-  public function show($id)
-{
-    $category = Category::findOrFail($id);
+    public function show(int $id): JsonResponse
+    {
+        $category = Category::with('products')->findOrFail($id);
 
-    //$category->load('products');
+        return response()->json($category);
+    }
 
-    return response()->json($category);
-}
-  public function edit(Request $request, $id){
-    $request->validate([
-    'name'=> "required",
-    'description' => 'nullable',
-  ]);
+    public function edit(Request $request, int $id): JsonResponse
+    {
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'description' => ['nullable', 'string'],
+            'image' => ['nullable', 'string', 'max:2048'],
+        ]);
 
-  $category = Category::findOrFail($id);
-  $category->update([
-      'name'=> $request->name,
-        'description'=> $request->description,
-  ]);
+        $category = Category::findOrFail($id);
+        $category->update($validated);
 
-  return response()->json($category);
-  }
+        return response()->json($category);
+    }
 
-  public function destroy($id){
-     $category = Category::findOrFail($id);
-     $category->delete();
-      return response()->json("Category deleted successfully");
-  }
+    public function destroy(int $id): JsonResponse
+    {
+        $category = Category::findOrFail($id);
+
+        if ($category->products()->exists()) {
+            return response()->json([
+                'message' => 'Cannot delete category with existing products.',
+            ], 409);
+        }
+
+        $category->delete();
+
+        return response()->json([
+            'message' => 'Category deleted successfully',
+        ]);
+    }
 }

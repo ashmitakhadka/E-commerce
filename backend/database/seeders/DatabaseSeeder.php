@@ -2,7 +2,6 @@
 
 namespace Database\Seeders;
 
-use App\Models\Product;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -16,8 +15,18 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        
-        $this->call(CategorySeeder::class);
-         $this->call(ProductSeeder::class);
+        User::firstOrCreate(
+            ['email' => 'admin@techmart.com'],
+            [
+                'name' => 'Admin User',
+                'password' => 'password123',
+                'role' => 'admin',
+            ],
+        );
+
+        $this->call([
+            CategorySeeder::class,
+            ProductSeeder::class,
+        ]);
     }
 }

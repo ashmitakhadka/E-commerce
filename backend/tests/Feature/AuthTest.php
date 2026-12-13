@@ -113,7 +113,7 @@ class AuthTest extends TestCase
 
         Sanctum::actingAs($adminUser);
         $this->postJson('/api/categories', ['name' => 'Tablets'])
-            ->assertStatus(200)
+            ->assertStatus(201)
             ->assertJsonPath('name', 'Tablets');
 
         $this->assertDatabaseHas('categories', ['name' => 'Tablets']);
@@ -138,7 +138,7 @@ class AuthTest extends TestCase
 
         Sanctum::actingAs($adminUser);
         $this->postJson('/api/products', $payload)
-            ->assertStatus(200)
+            ->assertStatus(201)
             ->assertJsonPath('name', 'USB-C Hub');
     }
 }

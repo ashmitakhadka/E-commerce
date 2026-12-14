@@ -42,7 +42,7 @@ export const Navbar = () => {
             to="/#about"
             className="text-sm font-medium text-gray-500 hover:text-gray-900"
           >
-            About
+            About Us
           </Link>
 
           <Link

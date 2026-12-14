@@ -84,8 +84,7 @@ export const Shop = () => {
   });
 
   const totalPages = Math.ceil(sortedProducts.length / productsPerPage);
-  const currentPage =
-    totalPages > 0 ? Math.min(requestedPage, totalPages) : 1;
+  const currentPage = totalPages > 0 ? Math.min(requestedPage, totalPages) : 1;
 
   const startIndex = (currentPage - 1) * productsPerPage;
   const endIndex = startIndex + productsPerPage;
@@ -116,7 +115,7 @@ export const Shop = () => {
         <h1 className="text-center text-3xl font-bold text-gray-900">Shop</h1>
 
         <p className="mt-2 text-center font-medium text-gray-500">
-          Explore our collections
+          Explore our collection
         </p>
       </section>
 
